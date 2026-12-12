@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Log | CampusFind Admin</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="app-navbar"></div>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1>📜 Admin Audit Log</h1>
+          <p class="page-subtitle">Append-only, tamper-evident record of every administrative and system action.</p>
+        </div>
+        <a href="/admin.html" class="btn btn-outline btn-sm">← Admin Desk</a>
+      </div>
+
+      <div class="card" style="margin-bottom:20px;">
+        <div class="grid grid-3" style="gap:12px;align-items:end;">
+          <div>
+            <label class="form-label" for="auditSearch">Search</label>
+            <input type="text" id="auditSearch" class="form-control" placeholder="Search admin PRN, target, details...">
+          </div>
+          <div>
+            <label class="form-label" for="auditActionFilter">Action Type</label>
+            <select id="auditActionFilter" class="form-control">
+              <option value="all">All Actions</option>
+              <option value="confirm_receipt">Confirm Receipt</option>
+              <option value="flag_receipt_mismatch">Flag Receipt Mismatch</option>
+              <option value="open_discrepancy_case">Open Discrepancy Case</option>
+              <option value="update_discrepancy_case">Update Discrepancy Case</option>
+              <option value="finder_clarification_reply">Finder Clarification</option>
+              <option value="apply_trust_penalty">Trust Penalty</option>
+              <option value="ask_claim_question">Ask Claim Question</option>
+              <option value="approve_claim">Approve Claim</option>
+              <option value="reject_claim">Reject Claim</option>
+              <option value="confirm_handover">Confirm Handover</option>
+              <option value="handover_disputed">Handover Disputed</option>
+              <option value="notify_matched_owner">Notify Matched Owner</option>
+              <option value="merge_duplicate_items">Merge Duplicates</option>
+              <option value="archive_found_item">Archive Found Item</option>
+              <option value="auto_archive_unclaimed">Auto-Archive (30d)</option>
+              <option value="ban_user">Ban User</option>
+              <option value="unban_user">Unban User</option>
+              <option value="reset_student_password">Reset Password</option>
+            </select>
+          </div>
+          <div>
+            <button type="button" class="btn btn-outline btn-block" id="refreshAuditBtn">↻ Refresh Logs</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="auditRoot">
+        <div class="card"><div class="skeleton" style="height:180px;"></div></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/api.js" defer></script>
+  <script src="/js/ui.js" defer></script>
+  <script src="/js/auth.js" defer></script>
+  <script src="/js/nav.js" defer></script>
+  <script src="/js/audit-log.js" defer></script>
+</body>
+</html>

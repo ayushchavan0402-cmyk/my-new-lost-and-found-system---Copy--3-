@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Desk | CampusFind</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="app-navbar"></div>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="card" style="margin-bottom:24px;background:linear-gradient(135deg, rgba(37,99,235,0.08), rgba(13,148,136,0.08));">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;">
+          <div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <h1 id="adminWelcome" style="font-size:clamp(1.35rem,2.4vw,1.85rem);">Admin Control Desk</h1>
+              <span class="role-chip">Admin</span>
+            </div>
+            <p id="adminSubtext" class="page-subtitle" style="margin-top:6px;">Loading administration workspace...</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="/audit-log.html" class="btn btn-outline btn-sm">📜 Audit Log</a>
+            <button type="button" class="btn btn-outline btn-sm" id="runMaintenanceBtn">⏱️ Run Overdue / Archive Check</button>
+            <button type="button" class="btn btn-primary btn-sm" id="refreshAdminBtn">↻ Refresh</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stat Cards -->
+      <div id="adminStatsGrid" class="grid grid-4" style="margin-bottom:24px;">
+        <div class="card"><div class="skeleton" style="height:64px;"></div></div>
+        <div class="card"><div class="skeleton" style="height:64px;"></div></div>
+        <div class="card"><div class="skeleton" style="height:64px;"></div></div>
+        <div class="card"><div class="skeleton" style="height:64px;"></div></div>
+      </div>
+
+      <!-- Main Admin Tabs -->
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;">
+          <div class="tabs" id="adminMainTabs" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="claims">Claims Queue</button>
+            <button type="button" class="tab-btn" data-tab="found">Found Reports</button>
+            <button type="button" class="tab-btn" data-tab="lost">Lost Reports</button>
+            <button type="button" class="tab-btn" data-tab="discrepancies">Discrepancies</button>
+            <button type="button" class="tab-btn" data-tab="users">Users</button>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <select id="adminStatusFilter" class="form-control" style="width:auto;min-width:170px;"></select>
+            <input type="text" id="adminSearchInput" class="form-control" style="width:230px;" placeholder="Search PRN, item, token...">
+          </div>
+        </div>
+
+        <div id="adminTabContent">
+          <div class="skeleton" style="height:180px;"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/api.js" defer></script>
+  <script src="/js/ui.js" defer></script>
+  <script src="/js/auth.js" defer></script>
+  <script src="/js/nav.js" defer></script>
+  <script src="/js/admin.js" defer></script>
+</body>
+</html>

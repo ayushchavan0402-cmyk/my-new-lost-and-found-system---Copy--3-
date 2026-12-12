@@ -1,183 +1,128 @@
-const express = require("express");
-const mongoose = require("mongoose");
-const cors = require("cors");
 require("dotenv").config();
+const path = require("path");
 
-const app = express();
+const express = require("express");
+const cors = require("cors");
+const helmet = require("helmet");
 
-app.use(cors());
-app.use(express.json());
+const { connectDB } = require("./config/db");
+const { optionalAuth } = require("./middleware/auth");
+const { serveProtectedUpload } = require("./middleware/uploadGuard");
+const { notFound, errorHandler } = require("./middleware/errorHandler");
+const authRoutes = require("./routes/authRoutes");
+const itemRoutes = require("./routes/itemRoutes");
+const claimRoutes = require("./routes/claimRoutes");
+const notificationRoutes = require("./routes/notificationRoutes");
+const adminRoutes = require("./routes/adminRoutes");
+const { startScheduler } = require("./jobs/scheduler");
 
-const PORT = process.env.PORT || 5000;
+// Fail fast if critical security secrets are missing
+if (!process.env.JWT_SECRET || !process.env.JWT_SECRET.trim()) {
+  console.error("❌ FATAL: JWT_SECRET environment variable is required.");
+  process.exit(1);
+}
 
-// MongoDB Connection
-mongoose
-  .connect(process.env.MONGO_URI)
-  .then(() => console.log("✅ MongoDB Connected"))
-  .catch((error) => console.log("❌ MongoDB Error:", error));
+const PORT = Number(process.env.PORT) || 5000;
 
-// Schemas
-const itemSchema = new mongoose.Schema(
-  {
-    name: {
-      type: String,
-      required: true,
-      trim: true,
-    },
+function createApp() {
+  const app = express();
 
-    description: {
-      type: String,
-      required: true,
-      trim: true,
-    },
+  // Restrict CORS to configured origins (plus same-origin requests with no Origin header)
+  const allowedOrigins = (process.env.CORS_ORIGIN || `http://localhost:${PORT},http://127.0.0.1:${PORT}`)
+    .split(",")
+    .map((o) => o.trim())
+    .filter(Boolean);
 
-    location: {
-      type: String,
-      required: true,
-      trim: true,
-    },
+  app.use(
+    cors({
+      origin(origin, callback) {
+        if (!origin || allowedOrigins.includes(origin)) {
+          return callback(null, true);
+        }
+        const err = new Error("Not allowed by CORS policy");
+        err.statusCode = 403;
+        return callback(err);
+      },
+      credentials: true,
+    })
+  );
 
-    date: {
-      type: String,
-      required: true,
-    },
+  app.use(
+    helmet({
+      contentSecurityPolicy: {
+        directives: {
+          defaultSrc: ["'self'"],
+          scriptSrc: ["'self'"],
+          scriptSrcAttr: ["'none'"],
+          styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
+          fontSrc: ["'self'", "https://fonts.gstatic.com", "data:"],
+          imgSrc: ["'self'", "data:", "blob:"],
+          connectSrc: ["'self'"],
+          objectSrc: ["'none'"],
+          baseUri: ["'self'"],
+          frameAncestors: ["'self'"],
+          upgradeInsecureRequests: process.env.NODE_ENV === "production" ? [] : null,
+        },
+      },
+    })
+  );
+  app.use(express.json({ limit: "1mb" }));
+  app.use(express.urlencoded({ extended: true }));
 
-    contact: {
-      type: String,
-      required: true,
-      trim: true,
-    },
-  },
-  {
-    timestamps: true,
-  }
-);
+  // Serve protected uploads and static frontend assets
+  app.get("/uploads/:filename", optionalAuth, serveProtectedUpload);
+  app.use(express.static(path.join(__dirname, "public")));
 
-const LostItem = mongoose.model("LostItem", itemSchema);
-const FoundItem = mongoose.model("FoundItem", itemSchema);
-
-// ============================
-// Health Check
-// ============================
-
-app.get("/", (req, res) => {
-  res.json({
-    message: "College Lost & Found API Running",
+  // Legacy redirect for redundant report.html -> my-reports.html
+  app.get("/report.html", (_req, res) => {
+    res.redirect(301, "/my-reports.html");
   });
-});
 
-// ============================
-// LOST ITEM
-// ============================
-
-// Add Lost Item
-app.post("/api/lost", async (req, res) => {
-  try {
-    const { name, description, location, date, contact } = req.body;
-
-    if (!name || !description || !location || !date || !contact) {
-      return res.status(400).json({
-        success: false,
-        message: "All fields are required",
-      });
-    }
-
-    const item = await LostItem.create({
-      name,
-      description,
-      location,
-      date,
-      contact,
-    });
-
-    res.status(201).json({
-      success: true,
-      message: "Lost Item Submitted Successfully",
-      data: item,
-    });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
-  }
-});
-
-// Get Lost Items
-app.get("/api/lost", async (req, res) => {
-  try {
-    const items = await LostItem.find().sort({ createdAt: -1 });
-
+  // Health check
+  app.get("/api/health", (_req, res) => {
     res.json({
       success: true,
-      items,
+      message: "College Lost & Found API is running",
+      data: { uptime: process.uptime() },
     });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
-  }
-});
+  });
 
-// ============================
-// FOUND ITEM
-// ============================
+  // API Routes
+  app.use("/api/auth", authRoutes);
+  app.use("/api/items", itemRoutes);
+  app.use("/api/claims", claimRoutes);
+  app.use("/api/notifications", notificationRoutes);
+  app.use("/api/admin", adminRoutes);
 
-// Add Found Item
-app.post("/api/found", async (req, res) => {
-  try {
-    const { name, description, location, date, contact } = req.body;
+  // Error handling
+  app.use(notFound);
+  app.use(errorHandler);
 
-    if (!name || !description || !location || !date || !contact) {
-      return res.status(400).json({
-        success: false,
-        message: "All fields are required",
-      });
+  return app;
+}
+
+async function startServer() {
+  await connectDB();
+  if (process.env.USE_MEMORY_DB === "true") {
+    const User = require("./models/User");
+    if ((await User.countDocuments()) === 0) {
+      const { seedDatabase } = require("./scripts/seed");
+      await seedDatabase({ closeConnection: false });
     }
-
-    const item = await FoundItem.create({
-      name,
-      description,
-      location,
-      date,
-      contact,
-    });
-
-    res.status(201).json({
-      success: true,
-      message: "Found Item Submitted Successfully",
-      data: item,
-    });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
   }
-});
+  const app = createApp();
+  startScheduler();
+  const server = app.listen(PORT, () => {
+    console.log(`🚀 CampusFind server running at http://localhost:${PORT}`);
+  });
+  return server;
+}
 
-// Get Found Items
-app.get("/api/found", async (req, res) => {
-  try {
-    const items = await FoundItem.find().sort({ createdAt: -1 });
+if (require.main === module) {
+  startServer().catch((err) => {
+    console.error("❌ Failed to start server:", err.message);
+    process.exit(1);
+  });
+}
 
-    res.json({
-      success: true,
-      items,
-    });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
-  }
-});
-
-// ============================
-// SERVER
-// ============================
-
-app.listen(PORT, () => {
-  console.log(`🚀 Server running on port ${PORT}`);
-});
+module.exports = { createApp, startServer };

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report Lost Item | CampusFind</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="app-navbar"></div>
+
+  <main class="main-content">
+    <div class="container" style="max-width:780px;">
+      <div class="page-header">
+        <div>
+          <h1>📦 Report Lost Item</h1>
+          <p class="page-subtitle">Submit details of your lost item so finders and Security can match it quickly.</p>
+        </div>
+        <a href="/dashboard.html" class="btn btn-outline btn-sm">← Dashboard</a>
+      </div>
+
+      <!-- Auto-linked student banner -->
+      <div class="card" id="reporterBanner" style="margin-bottom:20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;background:var(--surface-muted);">
+        <div>
+          <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);">Reporting As</div>
+          <div id="reporterInfo" style="font-weight:600;">Loading your profile...</div>
+        </div>
+        <span class="badge badge-approved">Auto-Linked</span>
+      </div>
+
+      <div class="card">
+        <form id="lostForm" novalidate>
+          <div class="grid grid-2" style="gap:16px;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="itemName">Item Name *</label>
+              <input type="text" id="itemName" class="form-control" placeholder="e.g. Black Leather Wallet" required>
+              <span class="field-error" id="itemNameError"></span>
+            </div>
+
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="category">Category *</label>
+              <select id="category" class="form-control" required>
+                <option value="">Select Category</option>
+                <option>ID Card</option>
+                <option>Wallet</option>
+                <option>Phone</option>
+                <option>Mobile</option>
+                <option>Documents</option>
+                <option>Laptop</option>
+                <option>Bag</option>
+                <option>Keys</option>
+                <option>Watch</option>
+                <option>Books</option>
+                <option>Bottle</option>
+                <option>Electronics</option>
+                <option>Other</option>
+              </select>
+              <span class="field-error" id="categoryError"></span>
+            </div>
+
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="location">Last Seen Location *</label>
+              <select id="location" class="form-control" required>
+                <option value="">Select Location</option>
+                <option>Library</option>
+                <option>Canteen</option>
+                <option>Classroom</option>
+                <option>Laboratory</option>
+                <option>Parking</option>
+                <option>Hostel</option>
+                <option>Auditorium</option>
+                <option>Sports Ground</option>
+                <option>Other</option>
+              </select>
+              <span class="field-error" id="locationError"></span>
+            </div>
+
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="dateLost">Date Lost *</label>
+              <input type="date" id="dateLost" class="form-control" required>
+              <span class="field-error" id="dateLostError"></span>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top:16px;">
+            <label class="form-label" for="description">Description & Identifying Marks *</label>
+            <textarea id="description" class="form-control" rows="4" placeholder="Describe color, brand, contents, stickers, or scratches..." required></textarea>
+            <span class="field-error" id="descriptionError"></span>
+          </div>
+
+          <div class="card" style="margin-bottom:18px;background:var(--surface-muted);border-color:var(--border-strong);">
+            <div style="font-size:0.82rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px;">
+              🔒 Private Valuables Record (Optional — Admin Only &amp; Locked After Submit)
+            </div>
+            <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:12px;">
+              Timestamped at submission for Admin verification only. Cannot be edited afterward without Admin assistance.
+            </p>
+            <div class="grid grid-2" style="gap:14px;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="approxCash">Approx. cash inside (INR)</label>
+                <input type="number" id="approxCash" class="form-control" min="0" max="1000000" step="1" placeholder="e.g. 5000">
+                <span class="field-error" id="approxCashError"></span>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="cardsOrIdInside">Cards/ID inside</label>
+                <input type="text" id="cardsOrIdInside" class="form-control" placeholder="e.g. PAN card, HDFC Debit card">
+                <span class="field-error" id="cardsOrIdInsideError"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="image">Item Photo (Optional, JPG/PNG/WEBP, max 5 MB)</label>
+            <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload item photo">
+              <input type="file" id="image" accept="image/jpeg,image/png,image/webp" class="sr-only">
+              <div id="dropzoneText">
+                <div style="font-size:2rem;margin-bottom:6px;">📸</div>
+                <div style="font-weight:600;">Drag & drop an image here, or click to browse</div>
+                <div style="font-size:0.82rem;color:var(--text-muted);margin-top:4px;">Supports JPG, PNG, WEBP up to 5 MB</div>
+              </div>
+              <div class="dropzone-preview" id="previewBox">
+                <img id="previewImg" alt="Selected lost item preview">
+                <button type="button" class="btn btn-outline btn-sm" id="removeImgBtn" style="margin-top:10px;">Remove Image</button>
+              </div>
+            </div>
+            <span class="field-error" id="imageError"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="submitBtn">
+            Submit Lost Report →
+          </button>
+        </form>
+      </div>
+
+      <!-- Smart Match Suggestions after submit -->
+      <div id="matchesSection" style="margin-top:24px;display:none;"></div>
+    </div>
+  </main>
+
+  <script src="/js/api.js" defer></script>
+  <script src="/js/ui.js" defer></script>
+  <script src="/js/auth.js" defer></script>
+  <script src="/js/nav.js" defer></script>
+  <script src="/js/lost.js" defer></script>
+</body>
+</html>

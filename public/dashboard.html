@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | CampusFind</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="app-navbar"></div>
+
+  <main class="main-content">
+    <div class="container">
+      <!-- Role-Aware Welcome Header -->
+      <div class="card" style="margin-bottom:24px;background:linear-gradient(135deg, rgba(37,99,235,0.08), rgba(13,148,136,0.08));">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;">
+          <div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <h1 id="welcomeHeading" style="font-size:clamp(1.35rem,2.4vw,1.85rem);">Welcome</h1>
+              <span class="role-chip" id="welcomeRoleChip">student</span>
+            </div>
+            <p id="welcomeSubtext" class="page-subtitle" style="margin-top:6px;">Loading your workspace...</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="/lost.html" class="btn btn-primary btn-sm">📦 Report Lost</a>
+            <a href="/found.html" class="btn btn-accent btn-sm">🎁 Report Found</a>
+            <a href="/search.html" class="btn btn-outline btn-sm">🔍 Browse All</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic Role Dashboard Root -->
+      <div id="dashboardRoot">
+        <div class="grid grid-4" style="margin-bottom:24px;">
+          <div class="card"><div class="skeleton" style="height:64px;"></div></div>
+          <div class="card"><div class="skeleton" style="height:64px;"></div></div>
+          <div class="card"><div class="skeleton" style="height:64px;"></div></div>
+          <div class="card"><div class="skeleton" style="height:64px;"></div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/api.js" defer></script>
+  <script src="/js/ui.js" defer></script>
+  <script src="/js/auth.js" defer></script>
+  <script src="/js/nav.js" defer></script>
+  <script src="/js/dashboard.js" defer></script>
+</body>
+</html>

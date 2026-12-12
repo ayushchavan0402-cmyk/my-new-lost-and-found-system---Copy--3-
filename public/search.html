@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse & Search Items | CampusFind</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="app-navbar"></div>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1>🔍 Browse Lost & Found Items</h1>
+          <p class="page-subtitle">Search real campus reports, inspect details, and submit ownership claims.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="/lost.html" class="btn btn-outline btn-sm">📦 Report Lost</a>
+          <a href="/found.html" class="btn btn-accent btn-sm">🎁 Report Found</a>
+        </div>
+      </div>
+
+      <!-- Tabs & Filters -->
+      <div class="card" style="margin-bottom:24px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:16px;">
+          <div class="tabs" role="tablist" aria-label="Item type filter">
+            <button type="button" class="tab-btn active" data-type="all">All Items</button>
+            <button type="button" class="tab-btn" data-type="lost">Lost</button>
+            <button type="button" class="tab-btn" data-type="found">Found</button>
+          </div>
+          <div style="font-size:0.86rem;color:var(--text-muted);" id="resultCount">Loading items...</div>
+        </div>
+
+        <div class="grid grid-4" style="gap:12px;">
+          <div>
+            <label class="form-label" for="searchInput">Keyword</label>
+            <input type="text" id="searchInput" class="form-control" placeholder="Search item, color, keyword...">
+          </div>
+          <div>
+            <label class="form-label" for="categoryFilter">Category</label>
+            <select id="categoryFilter" class="form-control">
+              <option value="">All Categories</option>
+              <option>ID Card</option>
+              <option>Wallet</option>
+              <option>Phone</option>
+              <option>Mobile</option>
+              <option>Documents</option>
+              <option>Laptop</option>
+              <option>Bag</option>
+              <option>Keys</option>
+              <option>Watch</option>
+              <option>Books</option>
+              <option>Bottle</option>
+              <option>Electronics</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label" for="locationFilter">Location</label>
+            <select id="locationFilter" class="form-control">
+              <option value="">All Locations</option>
+              <option>Library</option>
+              <option>Canteen</option>
+              <option>Classroom</option>
+              <option>Laboratory</option>
+              <option>Parking</option>
+              <option>Hostel</option>
+              <option>Auditorium</option>
+              <option>Sports Ground</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label" for="sortSelect">Sort By</label>
+            <select id="sortSelect" class="form-control">
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+              <option value="title">Item Name (A–Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-3" style="gap:12px;margin-top:12px;align-items:end;">
+          <div>
+            <label class="form-label" for="dateFrom">From Date</label>
+            <input type="date" id="dateFrom" class="form-control">
+          </div>
+          <div>
+            <label class="form-label" for="dateTo">To Date</label>
+            <input type="date" id="dateTo" class="form-control">
+          </div>
+          <div>
+            <button type="button" class="btn btn-outline btn-block" id="clearFiltersBtn">Reset Filters</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Items Grid -->
+      <div class="grid grid-3" id="itemsGrid"></div>
+
+      <!-- Load More -->
+      <div style="text-align:center;margin-top:28px;display:none;" id="loadMoreWrap">
+        <button type="button" class="btn btn-outline btn-lg" id="loadMoreBtn">Load More Items</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/api.js" defer></script>
+  <script src="/js/ui.js" defer></script>
+  <script src="/js/auth.js" defer></script>
+  <script src="/js/nav.js" defer></script>
+  <script src="/js/search.js" defer></script>
+</body>
+</html>

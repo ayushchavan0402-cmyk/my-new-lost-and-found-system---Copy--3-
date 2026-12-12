@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | CampusFind — College Lost & Found</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="auth-shell">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div>
+          <a href="/index.html" class="brand" style="color:#fff;">
+            <span class="brand-mark" style="background:rgba(255,255,255,0.2);">🎒</span>
+            <span>CampusFind</span>
+          </a>
+          <h1>Welcome back to CampusFind</h1>
+          <p>Sign in with your PRN number to report items, verify claims, and track recoveries.</p>
+          <div class="auth-feature-list">
+            <div class="auth-feature-item">📦 Report lost belongings in seconds</div>
+            <div class="auth-feature-item">✨ Auto-matching alerts for found items</div>
+            <div class="auth-feature-item">🔐 Verified security handover workflow</div>
+          </div>
+        </div>
+        <div style="margin-top:24px;display:flex;justify-content:space-between;align-items:center;">
+          <a href="/search.html" style="color:#fff;font-size:0.88rem;font-weight:600;">Browse Items →</a>
+          <button type="button" class="icon-btn" data-theme-toggle style="background:rgba(255,255,255,0.15);border-color:rgba(255,255,255,0.3);color:#fff;"></button>
+        </div>
+      </div>
+
+      <div class="auth-form-pane">
+        <h2 style="font-size:1.65rem;margin-bottom:6px;">Sign In</h2>
+        <p style="color:var(--text-muted);font-size:0.92rem;margin-bottom:24px;">
+          Enter your registered PRN Number
+        </p>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="prn">PRN Number</label>
+            <div class="input-icon-wrap">
+              <span class="input-icon">🪪</span>
+              <input
+                type="text"
+                id="prn"
+                name="prn"
+                class="form-control"
+                placeholder="PRN Number (e.g. 2024001)"
+                autocomplete="username"
+                required
+              >
+            </div>
+            <span class="field-error" id="prnError"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <div class="input-icon-wrap">
+              <span class="input-icon">🔒</span>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                class="form-control"
+                placeholder="Enter your password (default: 1234)"
+                autocomplete="current-password"
+                required
+              >
+              <button type="button" class="password-toggle" id="togglePassword" aria-label="Show password">👁️</button>
+            </div>
+            <span class="field-error" id="passwordError"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="loginBtn">
+            Sign In to Account →
+          </button>
+        </form>
+
+        <p style="text-align:center;margin-top:22px;color:var(--text-muted);font-size:0.9rem;">
+          New to CampusFind?
+          <a href="/register.html" style="font-weight:600;">Create Student Account</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js" defer></script>
+  <script src="/js/ui.js" defer></script>
+  <script src="/js/auth.js" defer></script>
+  <script src="/js/login.js" defer></script>
+</body>
+</html>

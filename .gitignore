@@ -1,3 +1,6 @@
 node_modules/
 .env
+uploads/*
+!uploads/.gitkeep
 npm-debug.log*
+.tmp_chrome_dbg/

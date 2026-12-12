@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account | CampusFind — College Lost & Found</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="auth-shell">
+    <div class="auth-card" style="max-width:1040px;">
+      <div class="auth-brand">
+        <div>
+          <a href="/index.html" class="brand" style="color:#fff;">
+            <span class="brand-mark" style="background:rgba(255,255,255,0.2);">🎒</span>
+            <span>CampusFind</span>
+          </a>
+          <h1>Join CampusFind</h1>
+          <p>Register once with your PRN and college email to report lost items, return found items, and claim belongings safely.</p>
+          <div class="auth-feature-list">
+            <div class="auth-feature-item">🪪 Auto-linked PRN & contact details</div>
+            <div class="auth-feature-item">🔔 Real-time claim & match alerts</div>
+            <div class="auth-feature-item">🛡️ Protected verification workflow</div>
+          </div>
+        </div>
+        <div style="margin-top:24px;display:flex;justify-content:space-between;align-items:center;">
+          <a href="/login.html" style="color:#fff;font-size:0.88rem;font-weight:600;">← Back to Login</a>
+          <button type="button" class="icon-btn" data-theme-toggle style="background:rgba(255,255,255,0.15);border-color:rgba(255,255,255,0.3);color:#fff;"></button>
+        </div>
+      </div>
+
+      <div class="auth-form-pane">
+        <h2 style="font-size:1.6rem;margin-bottom:6px;">Student Registration</h2>
+        <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:20px;">
+          Create your verified campus account
+        </p>
+
+        <form id="registerForm" novalidate>
+          <div class="grid grid-2" style="gap:14px;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="prn">PRN Number *</label>
+              <input type="text" id="prn" class="form-control" placeholder="e.g. 2024001" required>
+              <span class="field-error" id="prnError"></span>
+            </div>
+
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="name">Full Name *</label>
+              <input type="text" id="name" class="form-control" placeholder="e.g. Aarav Sharma" required>
+              <span class="field-error" id="nameError"></span>
+            </div>
+
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="email">College Email (Optional)</label>
+              <input type="email" id="email" class="form-control" placeholder="name@college.edu">
+              <span class="field-error" id="emailError"></span>
+            </div>
+
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="phone">Phone Number (Optional)</label>
+              <input type="tel" id="phone" class="form-control" placeholder="e.g. 9876543210">
+              <span class="field-error" id="phoneError"></span>
+            </div>
+
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="department">Department (Optional)</label>
+              <input type="text" id="department" class="form-control" placeholder="e.g. Computer Engineering">
+              <span class="field-error" id="departmentError"></span>
+            </div>
+
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="year">Academic Year (Optional)</label>
+              <select id="year" class="form-control">
+                <option value="">Select Year</option>
+                <option value="First Year">First Year</option>
+                <option value="Second Year">Second Year</option>
+                <option value="Third Year">Third Year</option>
+                <option value="Final Year">Final Year</option>
+              </select>
+              <span class="field-error" id="yearError"></span>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:16px;padding:12px 14px;background:var(--status-pending-bg);color:var(--status-pending-text);font-size:0.86rem;">
+            <strong>Default Password: <code>1234</code></strong> — Your student account starts with default password <code>1234</code>. You can change it anytime from your dashboard.
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="registerBtn" style="margin-top:18px;">
+            Create Account →
+          </button>
+        </form>
+
+        <p style="text-align:center;margin-top:18px;color:var(--text-muted);font-size:0.9rem;">
+          Already registered?
+          <a href="/login.html" style="font-weight:600;">Sign In</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js" defer></script>
+  <script src="/js/ui.js" defer></script>
+  <script src="/js/auth.js" defer></script>
+  <script src="/js/register.js" defer></script>
+</body>
+</html>

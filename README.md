@@ -1,133 +1,33 @@
-# 🎒 College Lost & Found System
+# CampusFind — College Lost & Found Portal
 
-A web portal for college students to report lost items, report found items, and search for belongings on campus. Built with Node.js, Express and MongoDB.
+A full-stack College Lost & Found management portal built with **Node.js, Express 5, MongoDB (Mongoose 9)**, and a responsive **HTML / CSS / Vanilla JavaScript** frontend served from one port under strict `script-src 'self'` Content Security Policy.
 
-> **Status:** Work in progress. The lost/found item API is working; the authentication and claim system is partly built (see [Project Status](#project-status)).
+## Key Features
+- **Authentication & Lowercase RBAC (`student`, `admin`)**: PRN-based login, default student password (`1234`) with forced password change on first login (`/change-password.html`), `bcryptjs` hashing, `express-rate-limit` on auth and upload routes, and backend `requireRole('admin')` guards on all admin endpoints.
+- **Cash & Valuables Accountability**:
+  - **Found Reports**: Require private `hiddenDetails`, declaration of whether the wallet/bag was opened (`openedByFinder`), cash found (`declaredCash`), cards/ID (`declaredContents`), honesty declaration checkbox, and 24-hour physical drop-off tracking (`node-cron` reminders & overdue flags).
+  - **Lost Reports**: Optional private `approxCash` and `cardsOrIdInside` fields (admin-only, immutable after submission).
+  - **Admin Receipt Check**: Confirms physical drop-off with `countedCash`, condition (`sealed` / `opened` / `damaged`), contents checklist, finder presence confirmation, sequential `CF-YYYY-NNNNN` receipt token, and automatic `receipt_mismatch` flagging.
+- **Verified Claim & Q&A Workflow**: Blind claim submissions (up to 3 attempts per item per user, optional proof upload), side-by-side cash/contents comparison with auto-calculated mismatch warnings, private `ClaimMessage` Q&A thread (`more_info_needed`), Discrepancy Cases with neutral finder clarification & trust scoring, and ID-verified physical handover (or dispute escalation with printable incident report `/incident-report.html`).
+- **Privacy & Security**: Sensitive category photos (`Wallet`, `ID Card`, `Phone`, `Mobile`, `Documents`), Lost item details, claim proofs, and discrepancy evidence are gated behind `/uploads/:filename` authorization and never exposed publicly; append-only `AuditLog` tracks every admin action with old/new values.
+- **Finder Rewards & Scheduled Archival**: Clean returns award `+10` points, **Good Samaritan** badge, leaderboard visibility, and a printable Appreciation Certificate (`/certificate.html`) at 5+ returns. Unclaimed items older than 30 days are auto-archived by `node-cron`.
 
-## Features
-
-- Report a **lost item** (name, description, location, date, contact)
-- Report a **found item** with the same details
-- Browse and search lost and found items
-- Student dashboard
-- Login page
-- Auth and claim system (in progress): student registration, JWT login, roles (Student / Security / Admin) and verification-question based item claims
-
-## Tech Stack
-
-| Layer    | Technology                          |
-|----------|-------------------------------------|
-| Frontend | HTML, CSS, JavaScript               |
-| Backend  | Node.js, Express 5                  |
-| Database | MongoDB with Mongoose               |
-| Auth     | JWT, bcryptjs (in progress)         |
-
-## Project Structure
-
-```
-├── index.html        # Home page
-├── login.html        # Login page
-├── dashboard.html    # Student dashboard
-├── report.html       # Choose to report lost or found item
-├── lost.html         # Report lost item form
-├── found.html        # Report found item form
-├── search.html       # Search lost & found items
-├── style.css         # Shared styles
-├── server.js         # Express server + Lost/Found API
-├── authroutes.js     # Auth routes (placeholder responses)
-├── authcontroller.js # Register / login / profile logic
-├── auth.js           # JWT middleware (protect, isAdmin, isSecurity, isStudent)
-├── user.js           # User model
-├── claim.js          # Claim model
-└── package.json
-```
-
-## Getting Started
-
-### Prerequisites
-
-- [Node.js](https://nodejs.org/) 18 or newer
-- A MongoDB database (local or [MongoDB Atlas](https://www.mongodb.com/atlas))
-
-### Installation
-
-```bash
-# 1. Clone the repository
-git clone <your-repo-url>
-cd <repo-folder>
-
-# 2. Install dependencies
-npm install
-
-# 3. Create a .env file in the project root
-```
-
-Add this to `.env`:
-
-```env
-MONGO_URI=mongodb://localhost:27017/lost-and-found
-PORT=5000
-JWT_SECRET=change_this_to_a_long_random_string
-```
-
-```bash
-# 4. Start the server
-npm start
-```
-
-The API runs at `http://localhost:5000`. Open `index.html` in your browser (or use a tool like VS Code Live Server) to view the frontend.
-
-## API Reference
-
-Base URL: `http://localhost:5000`
-
-| Method | Endpoint     | Description            |
-|--------|--------------|------------------------|
-| GET    | `/`          | Health check           |
-| POST   | `/api/lost`  | Submit a lost item     |
-| GET    | `/api/lost`  | List lost items        |
-| POST   | `/api/found` | Submit a found item    |
-| GET    | `/api/found` | List found items       |
-
-### Example request body (POST `/api/lost` or `/api/found`)
-
-```json
-{
-  "name": "Black Wallet",
-  "description": "Leather wallet with college ID inside",
-  "location": "Library, 2nd floor",
-  "date": "2026-12-01",
-  "contact": "9876543210"
-}
-```
-
-All five fields are required.
-
-### Planned auth endpoints
-
-| Method | Endpoint             | Description          |
-|--------|----------------------|----------------------|
-| POST   | `/api/auth/register` | Student registration |
-| POST   | `/api/auth/login`    | Login, returns JWT   |
-| GET    | `/api/auth/profile`  | Get logged-in user   |
-| POST   | `/api/auth/logout`   | Logout               |
-
-## Project Status
-
-- [x] Lost and found item API (create and list)
-- [x] Frontend pages (home, login, dashboard, report, search)
-- [x] User and Claim data models
-- [ ] Connect auth routes/controller/middleware to `server.js` (currently not mounted; they also expect a `models/` folder, so imports need updating)
-- [ ] Connect frontend forms to the API (`script.js` is empty)
-- [ ] Claim workflow (student answers verification questions, security approves or rejects)
-- [ ] Replace the hardcoded dashboard numbers with real data
-
-## Contributing
-
-1. Fork the repository
-2. Create a branch: `git checkout -b feature/my-feature`
-3. Commit your changes and open a pull request
-
-## License
-
-Add a license of your choice (for example MIT).
+## Setup Instructions
+1. **Install dependencies**
+   ```powershell
+   npm install
+   ```
+2. **Configure environment variables**
+   Copy `.env.example` to `.env` and fill in `MONGO_URI`, `JWT_SECRET`, `ADMIN_PRN`, and `ADMIN_PASSWORD`.
+3. **Seed accounts & migrate legacy data (if upgrading)**
+   ```powershell
+   npm run seed:admin
+   npm run seed:students
+   npm run migrate
+   ```
+4. **Start the server & run tests**
+   ```powershell
+   npm start
+   npm test
+   ```
+   Open `http://localhost:5000` in your browser.

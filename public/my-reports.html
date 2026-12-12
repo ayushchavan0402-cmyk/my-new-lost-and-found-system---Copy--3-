@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Reports & Claims | CampusFind</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="app-navbar"></div>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1>📋 My Reports & Claims</h1>
+          <p class="page-subtitle">Manage your submitted lost/found reports and track ownership claim progress.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="/lost.html" class="btn btn-primary btn-sm">+ Report Lost</a>
+          <a href="/found.html" class="btn btn-accent btn-sm">+ Report Found</a>
+        </div>
+      </div>
+
+      <div style="margin-bottom:20px;">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="lost">My Lost Reports</button>
+          <button type="button" class="tab-btn" data-tab="found">My Found Reports</button>
+          <button type="button" class="tab-btn" data-tab="claims">My Claims Tracker</button>
+        </div>
+      </div>
+
+      <div id="tabContent">
+        <div class="card"><div class="skeleton" style="height:120px;"></div></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/api.js" defer></script>
+  <script src="/js/ui.js" defer></script>
+  <script src="/js/auth.js" defer></script>
+  <script src="/js/nav.js" defer></script>
+  <script src="/js/my-reports.js" defer></script>
+</body>
+</html>

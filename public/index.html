@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusFind | College Lost & Found Portal</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="app-navbar"></div>
+
+  <section class="hero">
+    <div class="container hero-content">
+      <span class="badge" style="background:rgba(255,255,255,0.18);color:#fff;">
+        ✨ Smart Campus Recovery Portal
+      </span>
+      <h1>Lost Something on Campus? Let’s Bring It Back Safely.</h1>
+      <p>
+        CampusFind connects students, finders, and Campus Security with instant photo reports,
+        smart item matching, and verified ownership handovers.
+      </p>
+      <div class="hero-actions">
+        <a href="/lost.html" class="btn btn-lg" style="background:#fff;color:var(--primary);">
+          📦 Report Lost Item
+        </a>
+        <a href="/found.html" class="btn btn-lg btn-accent">
+          🎁 Report Found Item
+        </a>
+        <a href="/search.html" class="btn btn-lg" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.35);">
+          🔍 Browse Items
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <main class="main-content">
+    <div class="container">
+      <!-- Live Statistics -->
+      <section aria-label="Live Portal Statistics" style="margin-bottom:52px;">
+        <div class="grid grid-3">
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Lost Reports Filed</div>
+              <div class="stat-value" id="stat-lost">0</div>
+            </div>
+            <div class="stat-icon" style="background:var(--status-lost-bg);color:var(--status-lost-text);">📦</div>
+          </div>
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Found Items Logged</div>
+              <div class="stat-value" id="stat-found">0</div>
+            </div>
+            <div class="stat-icon" style="background:var(--status-found-bg);color:var(--status-found-text);">🎁</div>
+          </div>
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Successfully Returned</div>
+              <div class="stat-value" id="stat-returned">0</div>
+            </div>
+            <div class="stat-icon" style="background:var(--status-collected-bg);color:var(--status-collected-text);">🤝</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works -->
+      <section style="margin-bottom:56px;">
+        <div class="page-header" style="margin-bottom:20px;">
+          <div>
+            <h2 style="font-size:1.6rem;">How CampusFind Works</h2>
+            <p class="page-subtitle">Three simple, secure steps from reporting to collection</p>
+          </div>
+        </div>
+        <div class="grid grid-3">
+          <div class="card card-hover">
+            <div class="stat-icon" style="margin-bottom:14px;">1️⃣</div>
+            <h3 style="margin-bottom:8px;">Report in 30 Seconds</h3>
+            <p style="color:var(--text-secondary);font-size:0.92rem;">
+              Log a lost or found item with a photo, campus location, and date. Found items include a private identifier hidden from the public.
+            </p>
+          </div>
+          <div class="card card-hover">
+            <div class="stat-icon" style="margin-bottom:14px;background:rgba(13,148,136,0.12);color:var(--accent);">2️⃣</div>
+            <h3 style="margin-bottom:8px;">Smart Match & Verify</h3>
+            <p style="color:var(--text-secondary);font-size:0.92rem;">
+              Our matching engine alerts owners automatically when similar items appear. Claimants answer ownership questions to prove it’s theirs.
+            </p>
+          </div>
+          <div class="card card-hover">
+            <div class="stat-icon" style="margin-bottom:14px;background:rgba(79,70,229,0.12);color:var(--indigo);">3️⃣</div>
+            <h3 style="margin-bottom:8px;">Collect Safely</h3>
+            <p style="color:var(--text-secondary);font-size:0.92rem;">
+              Campus Security compares answers against private item details, approves your claim, and marks the handover complete.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Found Items Carousel -->
+      <section>
+        <div class="page-header">
+          <div>
+            <h2 style="font-size:1.6rem;">Recently Found on Campus</h2>
+            <p class="page-subtitle">Spot something that belongs to you? Click to inspect or submit a claim.</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button type="button" class="icon-btn" id="carousel-prev" aria-label="Scroll left">◀</button>
+            <button type="button" class="icon-btn" id="carousel-next" aria-label="Scroll right">▶</button>
+            <a href="/search.html?type=found" class="btn btn-outline btn-sm">View All →</a>
+          </div>
+        </div>
+
+        <div class="carousel-track" id="recent-found-carousel">
+          <div class="card"><div class="skeleton" style="height:180px;margin-bottom:12px;"></div><div class="skeleton" style="height:18px;width:70%;"></div></div>
+          <div class="card"><div class="skeleton" style="height:180px;margin-bottom:12px;"></div><div class="skeleton" style="height:18px;width:70%;"></div></div>
+          <div class="card"><div class="skeleton" style="height:180px;margin-bottom:12px;"></div><div class="skeleton" style="height:18px;width:70%;"></div></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+      <span>© 2026 CampusFind — College Lost & Found Portal</span>
+      <div style="display:flex;gap:16px;">
+        <a href="/search.html">Browse Items</a>
+        <a href="/login.html">Sign In</a>
+        <a href="/register.html">Register</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/api.js" defer></script>
+  <script src="/js/ui.js" defer></script>
+  <script src="/js/auth.js" defer></script>
+  <script src="/js/nav.js" defer></script>
+  <script src="/js/index.js" defer></script>
+</body>
+</html>
